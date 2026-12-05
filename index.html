@@ -10,17 +10,20 @@
 <body>
 
   <header>
-    <nav>
+    <nav class="topnav">
       <a href="#inicio" class="logo">SeaS</a>
-      <ul class="menu">
-        <li><a href="#inicio">Início</a></li>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#galeria">Galeria</a></li>
-        <li><a href="#video">Vídeo</a></li>
-        <li><a href="#doar">Doar</a></li>
-        <li><a href="#contato">Contato</a></li>
-      </ul>
+      <div id="myLinks">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#video">Vídeo</a>
+        <a href="#doar">Doar</a>
+        <a href="#contato">Contato</a>
+      </div>
+      <a href="javascript:void(0);" class="icon" onclick="toggleMenu()">
+        &#9776;
+      </a>
     </nav>
   </header>
 
@@ -179,23 +182,41 @@
             Av. Oceânica, 1000 — Salvador, BA
           </address>
           
-          <form>
-            <label>
-              Nome
-              <input type="text" name="nome" required>
-            </label>
+          <form id="form-contato" novalidate>
+            <label for="nome">Nome <span class="obrigatorio">*</span></label>
+            <input type="text" name="nome" id="nome" required>
+            <small id="erro-nome" class="erro"></small>
             
-            <label>
-              Email
-              <input type="email" name="email" required>
-            </label>
+            <label for="email">Email <span class="obrigatorio">*</span></label>
+            <input type="email" name="email" id="email" required>
+            <small id="erro-email" class="erro"></small>
             
-            <label>
-              Mensagem
-              <textarea name="mensagem" rows="5" required></textarea>
-            </label>
+            <label for="cep">CEP <span class="obrigatorio">*</span></label>
+            <input type="text" name="cep" id="cep" maxlength="9" placeholder="00000-000" required>
+            <small id="erro-cep" class="erro"></small>
+            
+            <label for="endereco">Endereço</label>
+            <input type="text" name="endereco" id="endereco">
+            <small id="erro-endereco" class="erro"></small>
+            
+            <label for="bairro">Bairro</label>
+            <input type="text" name="bairro" id="bairro">
+            <small id="erro-bairro" class="erro"></small>
+            
+            <label for="cidade">Cidade</label>
+            <input type="text" name="cidade" id="cidade">
+            <small id="erro-cidade" class="erro"></small>
+            
+            <label for="uf">UF</label>
+            <input type="text" name="uf" id="uf" maxlength="2">
+            <small id="erro-uf" class="erro"></small>
+            
+            <label for="mensagem">Mensagem <span class="obrigatorio">*</span></label>
+            <textarea name="mensagem" id="mensagem" rows="5" required></textarea>
+            <small id="erro-mensagem" class="erro"></small>
             
             <button type="submit">Enviar</button>
+            <div id="mensagem-sucesso" class="sucesso"></div>
           </form>
         </div>
       </div>
@@ -205,9 +226,10 @@
 
   <footer>
     <div class="container">
-      <p>© 2026 SeaS - Sea Saviors</p>
+      <p>&copy; 2026 SeaS - Sea Saviors</p>
     </div>
   </footer>
 
+  <script src="js/script.js"></script>
 </body>
 </html>

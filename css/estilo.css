@@ -49,6 +49,7 @@ header {
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--cor-borda);
   z-index: 100;
+  transition: transform 0.3s ease;
 }
 
 nav {
@@ -326,24 +327,111 @@ footer {
   font-size: 13px;
 }
 
+/* Estados do formulário (adicionados via JavaScript) */
+.obrigatorio {
+  color: #d32f2f;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.erro {
+  display: none;
+  color: #d32f2f;
+  font-size: 12px;
+  margin-top: 4px;
+  min-height: 16px;
+}
+
+.erro-ativo {
+  display: block;
+}
+
+input.invalido,
+textarea.invalido {
+  border-color: #d32f2f;
+}
+
+.sucesso {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  align-self: center;
+  max-width: 400px;
+  display: none;
+}
+
+.sucesso.sucesso-ativo {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border: 1px solid #a5d6a7;
+  display: block;
+}
+
+/* Top navigation - padrão w3schools mobile navbar adaptado ao SeaS */
+.topnav {
+  overflow: hidden;
+  position: relative;
+}
+
+.topnav #myLinks {
+  display: none;
+}
+
+.topnav a {
+  color: var(--cor-texto-suave);
+  padding: 14px 16px;
+  text-decoration: none;
+  font-size: 14px;
+  display: block;
+}
+
+.topnav a.icon {
+  background: var(--cor-destaque);
+  display: block;
+  position: absolute;
+  right: 0;
+  top: 0;
+  color: white;
+  padding: 14px 16px;
+  font-size: 20px;
+}
+
+.topnav a:hover {
+  background-color: #f5f5f7;
+  color: var(--cor-texto);
+}
+
 @media (max-width: 768px) {
-  .menu {
-    gap: 12px;
-    font-size: 12px;
+  nav {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
   }
-  
+
+  .menu {
+    display: none;
+  }
+
+  header {
+    padding: 10px 0;
+  }
+
   .hero h1 {
     font-size: 32px;
   }
-  
+
   h2 {
     font-size: 28px;
   }
-  
+
   .contato-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .video-container iframe {
     height: 250px;
   }
